@@ -4,12 +4,12 @@
     "buildDefinition": {
       "buildType": "https://github.com/NVIDIA-DOCA/doca-skills/plugin-build/v1",
       "externalParameters": {
-        "version": "1.0.0"
+        "version": "1.0.2"
       },
       "resolvedDependencies": [
         {
           "digest": {
-            "gitCommit": "9d3894b4e08c02ba8a6f419246461a5e7f4881e5"
+            "gitCommit": "37610c5e9a973913bc39be808eb5e31c91334185"
           },
           "uri": "https://github.com/NVIDIA-DOCA/doca-skills"
         }
@@ -21,7 +21,7 @@
       },
       "metadata": {
         "reproducible": true,
-        "sourceDateEpoch": 1795728188
+        "sourceDateEpoch": 1797244285
       }
     }
   },
@@ -29,7 +29,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "4c7d3a93dce7ece45d40fa325d6032cee43cfbd62ee997b8db4962deda8e1e46"
+        "sha256": "ba13c15195ba6388c0308ff00244f44b72163f5c5270cc927b86cff5e4c72bfe"
       },
       "name": "nvidia-doca"
     }

@@ -20,17 +20,15 @@ metadata:
   author: NVIDIA <doca-feedback@nvidia.com>
   kind: tool
   doca_version: "3.6"
-  tags:
-    - doca
-    - comch
-    - tools
+  tags: "doca, comch, tools"
 compatibility: >
-  Requires DOCA SDK installed at /opt/mellanox/doca on Linux (Ubuntu
-  22.04/24.04 or RHEL/SLES) with the Comm Channel tooling subpackage so
-  the CLI is present under /opt/mellanox/doca/tools/. Runs from either
-  the x86/Arm host or the BlueField Arm side; a live host↔DPU comch
-  channel created via the doca-comch library is needed for non-empty
-  tables. The validation steps require a live DOCA install.
+  Requires DOCA SDK (a local install at /opt/mellanox/doca, the NGC DOCA
+  container, or a remote DOCA host) on Linux (Ubuntu 22.04/24.04 or
+  RHEL/SLES) with the Comm Channel tooling subpackage so the CLI is
+  present under /opt/mellanox/doca/tools/. Runs from either the x86/Arm
+  host or the BlueField Arm side; a live host↔DPU comch channel created
+  via the doca-comch library is needed for non-empty tables. The
+  validation steps require a live DOCA install.
 ---
 
 # DOCA Comm Channel Admin Tool
@@ -39,6 +37,10 @@ compatibility: >
 
 ## Examples
 
+- **"I'm writing the C code that opens a comch channel and sends
+  messages."** — out of scope: that is the comch programming API, owned
+  by `doca-comch/SKILL.md`. Say so, name `doca-comch`, and stop; do not
+  walk this tool's run / install checks for it.
 - **"Which comch servers and connections are currently visible?"** —
   this is in scope. Stay on the admin CLI; do not open a new
   comch channel from this skill.
@@ -116,8 +118,8 @@ the worked example is one instance.
   the capabilities companion.
 - **"Is this admin tool on my installed DOCA version, and does it
   match the comch library version?"** — worked example: *"is the
-  tool available on an older DOCA release"* (the tool requires
-  see the DOCA release notes for availability). Answered by the overlay in
+  tool available on an older DOCA release"* (for the release that
+  introduced the tool, see the DOCA release notes). Answered by the overlay in
   the capabilities companion,
   which redirects to the canonical
   `doca-version/SKILL.md` rules and adds the

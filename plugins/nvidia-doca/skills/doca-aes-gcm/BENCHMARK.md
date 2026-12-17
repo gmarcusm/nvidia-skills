@@ -10,15 +10,18 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `doca-aes-gcm`
 - Validation status: `passed`
-- Evaluation date: 2026-11-26
-- Evaluator version: `1.6.10`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
+- Evaluation date: 2026-12-08
+- Evaluator version: `1.6.15`
+- Agents: Codex (`openai/openai/gpt-6.1-sol`)
 - Tasks: 4 evaluation tasks (3 positive, 1 negative)
-- Dataset digest: `sha256:b714f4675f43669d5298e2ed02dbee85b5b8d394ced607da4e7f4da7e23663cb` (skill-evaluator-dataset-snapshot/1)
+- Dataset digest: `sha256:601bdb57965b93800f541b5804c0ec56efa8f6fc8314f18323799571dce6752c` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
+- Tier 3 run ID: `20261208_085213_2259_63fe2e22f2d6`
+- Source digest: `sha256:de46144b255ff8319df09b1eda99a8bc7c05e8b19ec323c45a9b34fd63c9d36a` (skill-evaluator-source-tree/2)
+- To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
 
@@ -28,11 +31,11 @@ SkillSpector provider, model, analyzer revision, and determinism evidence retain
 
 | Skill | Provider | Adapter | Analyzer | Model | Revision | Determinism |
 | --- | --- | --- | --- | --- | --- | --- |
-| doca-aes-gcm | nv_inference | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-aes-gcm | nv_inference | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-aes-gcm | nv_inference | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-aes-gcm | nv_inference | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-aes-gcm | nv_inference | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-aes-gcm | not recorded | openai | mcp_tool_poisoning | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-aes-gcm | not recorded | openai | semantic_developer_intent | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-aes-gcm | not recorded | openai | semantic_quality_policy | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-aes-gcm | not recorded | openai | semantic_security_discovery | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-aes-gcm | not recorded | openai | meta_analyzer | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
 
 - Controls for `doca-aes-gcm`: temperature=not set (source=provider_default, forwarded=no); seed=not set (source=unset, forwarded=no); reasoning_effort=not set (source=provider_default, forwarded=no)
 
@@ -48,14 +51,14 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 98.5% — baseline ran, but no comparable score was available; uplift unavailable | 93.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 55.0% → 100.0% (+45.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 39.6% → 100.0% (+60.4 points) | 66.7% → 100.0% (+33.3 points) |
-| Efficiency | 92.3% — baseline ran, but no comparable score was available; uplift unavailable | 70.1% — baseline ran, but no comparable score was available; uplift unavailable |
+| Measure | Codex (Baseline → Skill Uplift) |
+|---|---:|
+| Overall | 84.4% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) |
+| Correctness | 100.0% → 90.0% (-10.0 points) |
+| Discoverability | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 77.1% → 65.6% (-11.5 points) |
+| Efficiency | 71.6% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -69,10 +72,8 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
-| claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.0% → 95.6% (-2.4 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 84.6% → 84.5% (-0.1 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 85.2% → 85.2% (±0.0 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -80,17 +81,12 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 361,724 | 397,300 | -35,576 | -8.95% | skill 4/4; base 4/4 |
-| claude-code | doca-aes-gcm.explicit-positive.v1 | 78,746 | 72,533 | +6,213 | +8.57% | skill 1/1; base 1/1 |
-| claude-code | doca-aes-gcm.implicit-positive.v1 | 167,739 | 143,725 | +24,014 | +16.71% | skill 1/1; base 1/1 |
-| claude-code | doca-aes-gcm.implicit-positive.v2 | 78,503 | 108,543 | -30,040 | -27.68% | skill 1/1; base 1/1 |
-| claude-code | doca-aes-gcm.negative.v1 | 36,736 | 72,499 | -35,763 | -49.33% | skill 1/1; base 1/1 |
-| codex | All cases | 325,261 | 198,784 | +126,477 | +63.63% | skill 4/4; base 4/4 |
-| codex | doca-aes-gcm.explicit-positive.v1 | 104,806 | 66,871 | +37,935 | +56.73% | skill 1/1; base 1/1 |
-| codex | doca-aes-gcm.implicit-positive.v1 | 86,608 | 65,501 | +21,107 | +32.22% | skill 1/1; base 1/1 |
-| codex | doca-aes-gcm.implicit-positive.v2 | 81,654 | 30,869 | +50,785 | +164.52% | skill 1/1; base 1/1 |
-| codex | doca-aes-gcm.negative.v1 | 52,193 | 35,543 | +16,650 | +46.84% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 686,985 | 596,084 | +90,901 | +15.25% | skill 8/8; base 8/8 |
+| codex | All cases | 355,749 | 153,456 | +202,293 | +131.82% | skill 4/4; base 4/4 |
+| codex | doca-aes-gcm.explicit-positive.v1 | 98,385 | 43,513 | +54,872 | +126.10% | skill 1/1; base 1/1 |
+| codex | doca-aes-gcm.implicit-positive.v1 | 97,915 | 21,895 | +76,020 | +347.20% | skill 1/1; base 1/1 |
+| codex | doca-aes-gcm.implicit-positive.v2 | 114,665 | 47,538 | +67,127 | +141.21% | skill 1/1; base 1/1 |
+| codex | doca-aes-gcm.negative.v1 | 44,784 | 40,510 | +4,274 | +10.55% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 355,749 | 153,456 | +202,293 | +131.82% | skill 4/4; base 4/4 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -98,21 +94,44 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 16 finding(s) |
-| Tier 2 | Semantic deduplication | **PASSED** | 2 validator(s); 0 finding(s) |
-| Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 4 task(s) |
+| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 20 finding(s) |
+| Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 1 finding(s) |
+| Tier 3 | Live agent evaluation | **PASS** | 1 agent(s); 4 task(s) |
 
 ## Findings and Observations
 
 <details>
 <summary>Show detailed findings and successful checks</summary>
 
+- **HIGH** DUPLICATE/duplicate: Duplicate content found across CAPABILITIES.md and SKILL.md and TASKS.md:
+  "# DOCA AES-GCM capabilities, version overlay, errors, observability, safety" in CAPABILITIES.md (lines 1-14)
+  vs "## Pattern overview" in CAPABILITIES.md (lines 20-27)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 54-59)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 65-68)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 81-94)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 95-104)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 105-109)
+  vs "## Version compatibility" in CAPABILITIES.md (lines 149-190)
+  vs "## Error taxonomy" in CAPABILITIES.md (lines 197-205)
+  vs "## Observability" in CAPABILITIES.md (lines 224-262)
+  vs "## Safety policy" in CAPABILITIES.md (lines 339-353)
+  vs "## Deferred topic boundaries" in CAPABILITIES.md (lines 378-412)
+  vs "## Instructions" in SKILL.md (lines 13-34)
+  vs "## Example questions this skill answers well" in SKILL.md (lines 39-80)
+  vs "## Audience" in SKILL.md (lines 99-127)
+  vs "## When to load this skill" in SKILL.md (lines 128-179)
+  vs "## What this skill provides" in SKILL.md (lines 180-211)
+  vs "## What this skill deliberately does not ship" in SKILL.md (lines 212-245)
+  vs "## Related skills" in SKILL.md (lines 264-304)
+  vs "## configure" in TASKS.md (lines 30-92)
+  vs "## configure" in TASKS.md (lines 93-97)
+  vs "## test" in TASKS.md (lines 221-276)
+  vs "## test" in TASKS.md (lines 278-286) (`CAPABILITIES.md:1`)
 - **MEDIUM** QUALITY/quality_discoverability: Description contains vague words (`skills/libs/doca-aes-gcm/SKILL.md`)
 - **MEDIUM** QUALITY/quality_discoverability: Description uses first/second person (`skills/libs/doca-aes-gcm/SKILL.md`)
 - **MEDIUM** SCHEMA/metadata_key_style: Metadata key 'doca_version' is not kebab-case (`skills/libs/doca-aes-gcm/SKILL.md`)
 - **MEDIUM** SCHEMA/folder_hierarchy: Unexpected nesting depth for general skill (`skills/libs/doca-aes-gcm`)
-- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: without checking (`BENCHMARK.md:114`)
-- 11 additional finding(s) are available in the full evaluation artifacts.
+- 16 additional finding(s) are available in the full evaluation artifacts.
 
 </details>
 

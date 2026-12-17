@@ -17,15 +17,13 @@ metadata:
   author: NVIDIA <doca-feedback@nvidia.com>
   kind: library
   doca_version: "3.6"
-  tags:
-    - doca
-    - verbs
-    - rdma
+  tags: "doca, verbs, rdma"
 compatibility: >
-  Requires DOCA SDK installed at /opt/mellanox/doca on Linux (Ubuntu
-  22.04/24.04 or RHEL/SLES) with a BlueField DPU or ConnectX NIC attached.
-  On the user's DOCA host, reads the local install via `pkg-config doca-verbs` (experimental ABI
-  tier — symbols may shift between releases) and inspects
+  Requires DOCA SDK (local /opt/mellanox/doca, NGC container or remote
+  host) on Linux (Ubuntu 22.04/24.04 or RHEL/SLES) with a BlueField DPU
+  or ConnectX NIC attached. On the user's DOCA host, reads the local
+  install via `pkg-config doca-verbs` (experimental ABI tier — symbols
+  may shift between releases) and inspects
   /opt/mellanox/doca/{lib,include,samples,applications}. The verbs
   headers (doca_verbs.h + doca_verbs_*.h family) are the authoritative
   symbol surface per headers-win-over-docs.
@@ -62,7 +60,9 @@ compatibility: >
 ## Instructions
 
 Follow [`## Loading order`](#loading-order). Open only the companion
-that matches the question.
+that matches the question; open both when the question spans both
+(for example a configure step that depends on a capability or
+safety decision) — that is expected, not a violation.
 
 ## STOP — most RDMA tasks do NOT belong here
 
